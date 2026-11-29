@@ -19,6 +19,6 @@
 
 ## Future Work
 
-- Support direct JSON dossier input.
+- Support direct JSON dossier input. (Completed: `--dossier-json` with schema validation.)
 - Add configurable commit-group labels.
 - Add optional redaction preflight before rendering.
