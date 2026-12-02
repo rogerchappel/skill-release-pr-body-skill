@@ -41,15 +41,22 @@ establish npm registry availability.
 ## CLI
 
 ```bash
-skill-release-pr-body --dossier <file> [--commits <file>] [--risks <file>] [--out <file>] [--json]
+skill-release-pr-body (--dossier <file> | --dossier-json <json>) [--commits <file>] [--risks <file>] [--out <file>] [--json]
 ```
 
-`--dossier` is required and currently accepts a path to a Markdown dossier;
-there is no direct JSON dossier input option yet. A JSON file is not an
-alternative to the documented Markdown file input. Direct JSON dossier input
-is tracked as future work in `docs/TASKS.md` and should be documented here
-once implemented, including its option syntax, accepted schema, and validation
-behavior.
+Provide exactly one dossier source. `--dossier` reads a Markdown dossier file;
+`--dossier-json` accepts a JSON object directly on the command line, with
+optional string fields `classification` and `score`, and optional string-array
+fields `verification`, `docs`, and `warnings`. Omitted fields default to
+`unknown` or empty arrays. Malformed JSON, a non-object value, or fields of the
+wrong type are rejected with a concise error. For example:
+
+```bash
+skill-release-pr-body --dossier-json '{"classification":"ship","score":"90/100","verification":["PASS: npm test"]}'
+```
+
+The existing Markdown file input remains supported. `--json` controls the
+output format and is independent of the `--dossier-json` input option.
 
 Each file option must be followed by a path; missing values, flag-like values,
 and unknown arguments print a usage diagnostic and exit nonzero. `--help` and

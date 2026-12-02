@@ -85,3 +85,25 @@ test("valid file output is written without stdout", async () => {
   assert.equal(result.stdout, "");
   assert.match(await readFile(output, "utf8"), /## Verification/);
 });
+
+test("direct JSON dossier input renders structured evidence", () => {
+  const dossier = { classification: "ship", score: "91/100", verification: ["PASS: tests"], docs: ["README updated"], warnings: ["review" ] };
+  const result = run(["--dossier-json", JSON.stringify(dossier), "--json"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).model.dossier, dossier);
+});
+
+test("malformed and invalid JSON dossiers fail clearly", () => {
+  for (const [input, message] of [["{bad", /valid JSON/], ["[]", /JSON object/], [JSON.stringify({ verification: "tests" }), /verification must be an array/]]) {
+    const result = run(["--dossier-json", input]);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, message);
+    assert.doesNotMatch(result.stderr, /\n\s+at\s/);
+  }
+});
+
+test("JSON and file dossier inputs are mutually exclusive", () => {
+  const result = run(["--dossier", dossier, "--dossier-json", "{}"]);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /mutually exclusive/);
+});
