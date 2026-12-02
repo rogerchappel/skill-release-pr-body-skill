@@ -112,6 +112,26 @@ test, and clean-consumer package smoke in sequence. It is the single
 deterministic pre-release validation command; it does not publish anything.
 The individual commands remain available when diagnosing a failure.
 
+CI validates Node.js 20, 22, and 24. To reproduce the matrix locally, install each
+supported Node.js version with your preferred version manager, then run the
+following from a clean checkout under **each** version:
+
+```sh
+npm ci
+npm run check
+npm test
+npm run smoke
+npm run test:package
+```
+
+`npm run release:check` is a convenient equivalent for the four validation
+commands after `npm ci`:
+
+```sh
+npm ci
+npm run release:check
+```
+
 `npm run test:package` packs the module, installs the tarball in a disposable
 consumer project, runs the installed package's smoke command, and invokes its
 published executable.
