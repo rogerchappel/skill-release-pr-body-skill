@@ -252,8 +252,14 @@ test("empty dossier input fails with the documented CLI error", async () => {
   });
 });
 
-test("malformed commit lines are preserved as commit messages without throwing", () => {
-  assert.deepEqual(parseCommits("not-a-hash\n123456 short\n\n---"), [
-    "not-a-hash", "123456 short", "---"
+test("parses supported full and abbreviated hash-prefixed commit lines", () => {
+  assert.deepEqual(parseCommits("abcdef0 Subject\n1234567890abcdef0123456789abcdef01234567 Another subject"), [
+    "Subject", "Another subject"
+  ]);
+});
+
+test("preserves unsupported and short-hash lines verbatim", () => {
+  assert.deepEqual(parseCommits("not-a-hash\n123456 short\n1234567\n---"), [
+    "not-a-hash", "123456 short", "1234567", "---"
   ]);
 });
