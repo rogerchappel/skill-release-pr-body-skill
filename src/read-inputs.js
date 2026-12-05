@@ -148,9 +148,18 @@ function findCodeSpan(text) {
   if (!opening) return undefined;
   const start = opening.index;
   const marker = opening[0];
-  const closing = text.indexOf(marker, start + marker.length);
-  if (closing === -1) return undefined;
-  return { start, end: closing + marker.length };
+  let searchFrom = start + marker.length;
+  while (searchFrom < text.length) {
+    const closing = text.indexOf(marker, searchFrom);
+    if (closing === -1) return undefined;
+    const before = text[closing - 1];
+    const after = text[closing + marker.length];
+    if (before !== "`" && after !== "`") {
+      return { start, end: closing + marker.length };
+    }
+    searchFrom = closing + marker.length;
+  }
+  return undefined;
 }
 
 const BLOCK_TAGS = [
