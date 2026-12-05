@@ -130,6 +130,17 @@ for (const [name, newline] of [["LF", "\n"], ["CRLF", "\r\n"]]) {
 }
 
 for (const [name, newline] of [["LF", "\n"], ["CRLF", "\r\n"]]) {
+  test(`does not close a code span on a shorter backtick run with ${name} line endings`, () => {
+    const markdown = "Classification: candidate ``hidden `<!-- comment -->` still hidden``\nReadiness score: 81/100\n\n## Verification\n\n- PASS: npm test";
+    const dossier = parseDossier(markdown.replaceAll("\n", newline));
+
+    assert.equal(dossier.classification, "candidate ``hidden `<!-- comment -->` still hidden``");
+    assert.equal(dossier.score, "81/100");
+    assert.deepEqual(dossier.verification, ["PASS: npm test"]);
+  });
+}
+
+for (const [name, newline] of [["LF", "\n"], ["CRLF", "\r\n"]]) {
   test(`treats HTML comment markers inside fences as literal with ${name} line endings`, () => {
     const markdown = `## Verification
 \`\`\`text
