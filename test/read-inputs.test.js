@@ -274,3 +274,14 @@ test("preserves unsupported and short-hash lines verbatim", () => {
     "not-a-hash", "123456 short", "1234567", "---"
   ]);
 });
+
+test("parses lone-CR-delimited commits into deterministic groups", () => {
+  const commits = parseCommits("abc1234 Add tests\r\nbcd2345 Document skill\rcde3456 Implement parser");
+
+  assert.deepEqual(commits, ["Add tests", "Document skill", "Implement parser"]);
+  assert.deepEqual(groupCommits(commits), {
+    "Tests And Fixtures": ["Add tests"],
+    Documentation: ["Document skill"],
+    Implementation: ["Implement parser"]
+  });
+});
