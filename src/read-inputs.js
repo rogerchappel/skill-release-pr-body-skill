@@ -19,7 +19,7 @@ export function parseDossier(markdown) {
 
 export function parseCommits(text) {
   return text
-    .split(/\r?\n/)
+    .split(/\r\n|\n|\r/)
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => line.replace(/^[a-f0-9]{7,}\s+/i, ""));
