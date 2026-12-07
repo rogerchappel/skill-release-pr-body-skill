@@ -18,13 +18,16 @@ The packed artifact includes the example dossier and commit fixtures used by
 `npm run smoke`. The package test installs the tarball into a clean disposable
 consumer and executes both that smoke command and the published CLI.
 
-## 2026-07-16 Verification
+## 2026-12-08 Verification
 
-- `npm test` passed: 3 tests, 0 failures.
-- `npm run check` passed: required docs and output sections present.
-- `npm run smoke` passed: fixture PR body JSON includes verification, docs, safety, risks, and checklist sections.
-- `npm run test:package` passed: required tarball files, installed smoke command, and packaged executable verified.
-- `bash scripts/validate.sh` passed: test, check, smoke, and packed-artifact suite completed.
+Validated against `origin/main` commit `d11058b9f9c5acd092aa99850911883fffc15eb8`.
+
+- Runtime: Node.js v26.14.0; npm 11.21.3.
+- `npm test` passed: 49 tests, 0 failures, including lone-CR-delimited commit parsing.
+- `npm run check` passed.
+- `npm run smoke` passed with the fixture dossier and commit list.
+- `npm run test:package` passed: packed artifact installed and smoke-tested in a disposable consumer.
+- `bash scripts/validate.sh` passed, repeating the complete validation suite including tests, check, smoke, and package smoke.
 
 ## Known Limits
 
