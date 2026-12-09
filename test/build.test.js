@@ -1,6 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildPrBody } from "../src/build.js";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+test("rejects dossier content containing only whitespace", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "release-pr-dossier-"));
+  const dossier = join(directory, "dossier.md");
+  await writeFile(dossier, `   \n\t\n`);
+
+  await assert.rejects(buildPrBody({ dossier }), {
+    message: "--dossier is required and must not be empty."
+  });
+});
 
 test("builds a release PR body from fixture evidence", async () => {
   const result = await buildPrBody({
