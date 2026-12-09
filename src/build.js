@@ -3,7 +3,7 @@ import { renderPrBody } from "./render.js";
 
 export async function buildPrBody(options) {
   const dossierText = options.dossierJson ? "json dossier" : await readOptional(options.dossier);
-  if (!dossierText) throw new Error("--dossier is required and must not be empty.");
+  if (!dossierText?.trim()) throw new Error("--dossier is required and must not be empty.");
 
   const commitText = await readOptional(options.commits);
   const riskText = await readOptional(options.risks);
