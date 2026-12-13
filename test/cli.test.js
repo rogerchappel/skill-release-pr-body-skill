@@ -86,6 +86,24 @@ test("valid file output is written without stdout", async () => {
   assert.match(await readFile(output, "utf8"), /## Verification/);
 });
 
+test("whitespace-only Markdown dossier files fail with the concise validation error", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "skill-release-cli-empty-dossier-"));
+  const input = join(cwd, "dossier.md");
+  const { writeFile } = await import("node:fs/promises");
+  await writeFile(input, " \t\r\n  \n", "utf8");
+
+  const result = run(["--dossier", input, "--json"], cwd);
+  assert.notEqual(result.status, 0);
+  assert.equal(result.stderr, "--dossier is required and must not be empty.\n");
+  assert.equal(result.stdout, "");
+});
+
+test("nonempty Markdown dossier files continue to build successfully", () => {
+  const result = run(["--dossier", dossier, "--json"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).model.dossier.classification, "ship");
+});
+
 test("direct JSON dossier input renders structured evidence", () => {
   const dossier = { classification: "ship", score: "91/100", verification: ["PASS: tests"], docs: ["README updated"], warnings: ["review" ] };
   const result = run(["--dossier-json", JSON.stringify(dossier), "--json"]);
