@@ -25,7 +25,7 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  return `Usage: skill-release-pr-body (--dossier <file> | --dossier-json <json>) [--commits <file>] [--risks <file>] [--out <file>] [--json]`;
+  return `Usage: skill-release-pr-body (--dossier <file> | --dossier-json <json>) [--commits <file>] [--risks <file>] [--out <file>] [--json]\n\nProvide exactly one dossier source: --dossier <file> or --dossier-json <json> (mutually exclusive).`;
 }
 
 async function main() {
