@@ -25,6 +25,8 @@ test("help flags print usage and exit successfully", () => {
     const result = run([flag]);
     assert.equal(result.status, 0);
     assert.match(result.stdout, /Usage:/);
+    assert.match(result.stdout, /--dossier-json <json>/);
+    assert.match(result.stdout, /mutually exclusive/);
     assert.equal(result.stderr, "");
   }
 });
