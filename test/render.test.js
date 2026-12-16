@@ -57,6 +57,28 @@ test("uses deterministic fallbacks for malformed optional collections", () => {
   assert.match(output, /- No unresolved risks were supplied\./);
 });
 
+test("skips malformed commit-group values while retaining valid groups", () => {
+  const output = renderPrBody(model({
+    commitGroups: {
+      Tests: ["Add regression coverage"],
+      Empty: null,
+      Scalar: "not a list",
+      Object: { commit: "not a list" },
+      Implementation: ["Fix renderer"]
+    }
+  }));
+
+  assert.match(output, /- Tests:\n  - Add regression coverage/);
+  assert.match(output, /- Implementation:\n  - Fix renderer/);
+  assert.doesNotMatch(output, /- Empty:|- Scalar:|- Object:/);
+});
+
+test("uses the no-commit fallback when every commit-group value is malformed", () => {
+  const output = renderPrBody(model({ commitGroups: { Empty: null, Scalar: 42 } }));
+
+  assert.match(output, /- No commit log was supplied\./);
+});
+
 test("renders risks together with dossier warnings in input order", () => {
   const output = renderPrBody(model({
     dossier: { ...model().dossier, warnings: ["First warning", "Second warning"] },
