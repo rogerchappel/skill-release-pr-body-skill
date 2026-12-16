@@ -44,8 +44,9 @@ function renderCommitGroups(groups, labels = {}) {
   const entries = groups && typeof groups === "object" && !Array.isArray(groups)
     ? Object.entries(groups)
     : [];
-  if (!entries.length) return ["- No commit log was supplied."];
-  return entries.flatMap(([name, commits]) => [`- ${escapeMarkdown(labels[name] ?? name)}:`, ...commits.map((commit) => `  - ${escapeMarkdown(commit)}`)]);
+  const validEntries = entries.filter(([, commits]) => Array.isArray(commits));
+  if (!validEntries.length) return ["- No commit log was supplied."];
+  return validEntries.flatMap(([name, commits]) => [`- ${escapeMarkdown(labels[name] ?? name)}:`, ...commits.map((commit) => `  - ${escapeMarkdown(commit)}`)]);
 }
 
 function renderList(items, fallback) {
