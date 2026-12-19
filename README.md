@@ -22,6 +22,7 @@ a clean consumer project:
 PACKAGE_TARBALL=$(npm pack --silent)
 PACKAGE_PATH="$(pwd)/${PACKAGE_TARBALL}"
 CONSUMER_DIR=$(mktemp -d)
+trap 'rm -rf "${CONSUMER_DIR}"' EXIT
 cd "${CONSUMER_DIR}"
 npm init --yes
 npm install "${PACKAGE_PATH}"
